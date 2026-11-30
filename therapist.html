@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  SANCTUEL ／ therapist.html
+  ----------------------------------------------------------------
+  ・デザイン（色・サイズ・レイアウト）は css/style.css にまとめています
+  ・画像は images フォルダに、コメントに書いてあるファイル名で置くだけでOK
+  ・「【画像】」で検索すると、このページで使う画像の場所がすべて見つかります
+  ・LINEのURL（https://lin.ee/XXXXXXX）は全ページ一括置換で変更してください
+  ================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ▼SEO設定：ページごとに内容を変えています -->
+<!-- title＝検索結果に出るタイトル／description＝検索結果に出る説明文（120文字前後が目安） -->
+<title>セラピスト一覧｜SANCTUEL</title>
+<meta name="description" content="SANCTUELに在籍する厳選セラピストのご紹介。出勤状況は公式LINEよりお問い合わせください。">
+<!-- canonical＝このページの正式URL。公開URLが決まったら example.com を書き換え -->
+<link rel="canonical" href="https://example.com/therapist.html">
+
+<!-- ▼OGP：LINEやX（Twitter）でURLをシェアした時に出る画像とテキスト -->
+<!-- 【画像】images/ogp.jpg　推奨サイズ 1200x630（全ページ共通） -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="セラピスト一覧｜SANCTUEL">
+<meta property="og:description" content="SANCTUELに在籍する厳選セラピストのご紹介。出勤状況は公式LINEよりお問い合わせください。">
+<meta property="og:url" content="https://example.com/therapist.html">
+<meta property="og:image" content="https://example.com/images/ogp.jpg">
+<meta property="og:site_name" content="SANCTUEL">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- 【画像】images/favicon.png　推奨サイズ 512x512（ブラウザのタブに出る小さいアイコン） -->
+<link rel="icon" href="images/favicon.png">
+
+<!-- ▼フォント（Googleフォント）：英語＝Cormorant Garamond、日本語＝しっぽり明朝、筆記体＝Pinyon Script -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Pinyon+Script&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- ▼デザインのファイル（全ページ共通） -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     ヘッダー（ロゴ・メニュー・LINEボタン）
+     ※全ページ共通。メニューを変える時は5ファイルすべて同じように修正
+     ※aria-current="page" が付いているメニューに下線が付きます（今いるページ）
+     ============================================================ -->
+<header class="header">
+  <div class="inner">
+    <a href="index.html" class="logo" aria-label="SANCTUEL トップへ"><b>SANCTUEL</b></a>
+    <nav class="nav" id="nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">トップ<span>TOP</span></a></li>
+        <li><a href="about.html">店舗について<span>ABOUT</span></a></li>
+        <li><a href="price.html">料金一覧<span>PRICE</span></a></li>
+        <li><a href="therapist.html" aria-current="page">セラピスト一覧<span>THERAPIST</span></a></li>
+        <li><a href="recruit.html">求人情報<span>RECRUIT</span></a></li>
+      </ul>
+    </nav>
+    <!-- LINEボタン（PCのみ表示。スマホでは右上の≡メニューになります） -->
+    <a href="https://lin.ee/wS8o08C" class="btn-line" target="_blank" rel="noopener"><span class="line-icon">LINE</span>LINEで予約・お問い合わせ<span aria-hidden="true">⟶</span></a>
+    <!-- スマホ用メニューボタン（≡）。動きは js/main.js -->
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============================================================
+       ページタイトル部分（最上部の写真＋ページ名）
+       ============================================================ -->
+  <!-- 【画像】images/therapist-hero.jpg　推奨サイズ: 1920x800（横長） -->
+  <section class="page-hero ph light " style="background-image:url(images/therapist-hero.jpg)">
+    <div class="inner">
+      <h1>Therapist<small>セラピスト一覧</small></h1>
+      <hr>
+      <p>上質な癒しのひとときをお届けする<br>厳選されたセラピストをご紹介いたします。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       紹介文＋セラピスト一覧
+       ============================================================ -->
+  <section class="th-intro">
+    <h2 class="center-title">心と身体を満たす、特別なひととき。</h2>
+    <p class="center-lead">SANCTUELでは、厳選されたセラピストが
+      <br>お客様一人ひとりに寄り添い、心身ともに深い癒しの時間をご提供いたします。
+    </p>
+    <!-- ▼セラピスト一覧：1人分 = <li class="th-card">〜</li>
+       追加するときは1人分まるごとコピーして、名前・年齢・紹介文・画像名を書き換えてください。
+       削除するときは1人分まるごと消せばOK。並び順＝表示順です。
+       MOREボタンは今はLINEに飛びます（個別ページを作ったらリンク先を変更） -->
+    <ul class="th-grid">
+      <!-- 【画像】images/th-mizuki.jpg　推奨サイズ: 600x900（縦長・顔が上に来る写真） -->
+      <li class="th-card ph" style="background-image:url(images/th-aizawaayaka.jpg)">
+        <div class="th-name">
+          <div>
+            <b>愛沢あやか</b>
+            <small>AYAKA AIZAWA</small>
+          </div>
+          <span class="age">age 24</span>
+        </div>
+        <p>やさしく包み込むような癒しの時間。落ち着いた雰囲気と丁寧な施術で、心までほぐします。
+        </p>
+        <a href="https://lin.ee/XXXXXXX" 
+           class="th-more" target="_blank" 
+           rel="noopener" 
+           aria-label="愛沢あやかについて問い合わせる">MORE
+           <span aria-hidden="true">⟶</span>
+          </a>
+      </li>
+      <!-- 【画像】images/th-aoi.jpg　推奨サイズ: 600x900（縦長・顔が上に来る写真） -->
+      <li class="th-card ph" style="background-image:url(images/th-shiraishimashiro.jpg)">
+        <div class="th-name">
+          <div>
+            <b>白石ましろ</b>
+            <small>MASHIRO SHIRAISHI </small>
+          </div>
+          <span class="age">age 26</span>
+        </div>
+        <p>上品で凛とした佇まいと穏やかな話し方が魅力。深いリラクゼーションをご体感いただけます。
+        </p>
+        <a href="https://lin.ee/XXXXXXX" class="th-more" target="_blank" rel="noopener" aria-label="白石ましろについて問い合わせる">MORE<span aria-hidden="true">⟶</span></a>
+      </li>
+      <!-- 【画像】images/th-yui.jpg　推奨サイズ: 600x900（縦長・顔が上に来る写真） -->
+      <li class="th-card ph" style="background-image:url(images/th-kiriyayano.jpg)">
+        <div class="th-name">
+          <div>
+            <b>桐谷あやの</b>
+            <small>AYANO KIRIYA</small>
+          </div>
+          <span class="age">age 26</span>
+        </div>
+        <p>透明感のある雰囲気と柔らかな施術が特徴。心地よい時間へと導きます。
+        </p>
+        <a href="https://lin.ee/XXXXXXX" class="th-more" target="_blank" rel="noopener" aria-label="桐谷あやのについて問い合わせる">MORE<span aria-hidden="true">⟶</span></a>
+      </li>
+      <!-- 【画像】images/th-rei.jpg　推奨サイズ: 600x900（縦長・顔が上に来る写真） -->
+      <li class="th-card ph" style="background-image:url(images/th-ichinosekotone.jpg)">
+        <div class="th-name">
+          <div>
+            <b>一ノ瀬ことね</b>
+            <small>KOTONE ICHINOSE</small>
+          </div>
+          <span class="age">age 28</span>
+        </div>
+        <p>大人の落ち着きと優しさで特別なひとときを。ゆったりとした癒しの時間をお楽しみください。
+        </p>
+        <a href="https://lin.ee/XXXXXXX" class="th-more" target="_blank" rel="noopener" aria-label="一ノ瀬ことねについて問い合わせる">MORE<span aria-hidden="true">⟶</span></a>
+      </li>
+      <!-- 【画像】images/th-sana.jpg　推奨サイズ: 600x900（縦長・顔が上に来る写真） -->
+      <li class="th-card ph" style="background-image:url(images/th-kanazakirin.jpg)">
+        <div class="th-name">
+          <div>
+            <b>神崎凛</b>
+            <small>RII KANAZAKI</small>
+          </div>
+          <span class="age">age 26</span>
+        </div>
+        <p>柔らかな雰囲気と丁寧な施術で深い癒しへと導きます。心からリラックスできる時間をお届けします。
+        </p>
+        <a href="https://lin.ee/XXXXXXX" class="th-more" target="_blank" rel="noopener" aria-label="神崎凛について問い合わせる">MORE<span aria-hidden="true">⟶</span></a>
+      </li>
+      <!-- 【画像】images/th-yuka.jpg　推奨サイズ: 600x900（縦長・顔が上に来る写真） -->
+      <li class="th-card ph" style="background-image:url(images/th-hashimotokarin.jpg)">
+        <div class="th-name">
+          <div>
+            <b>橋本かりん</b>
+            <small>KARIN HASHIMOTO</small>
+          </div>
+          <span class="age">age 24</span>
+        </div>
+        <p>落ち着いた空気感と包み込むような施術が魅力。日常を忘れる癒しのひとときをご提供いたします。
+        </p>
+        <a href="https://lin.ee/XXXXXXX" class="th-more" target="_blank" rel="noopener" aria-label="橋本かりんについて問い合わせる">MORE<span aria-hidden="true">⟶</span></a>
+      </li>
+      <!-- 【画像】images/th-kanon.jpg　推奨サイズ: 600x900（縦長・顔が上に来る写真） -->
+      <li class="th-card ph" style="background-image:url(images/th-fujisakiako.jpg)">
+        <div class="th-name">
+          <div>
+            <b>藤咲あこ</b>
+            <small>AKO FUKUSAKI</small>
+          </div>
+          <span class="age">age 27</span>
+        </div>
+        <p>上品さの中にやさしさを感じる癒しの施術。心も身体もゆったりとほどける時間をお過ごしください。
+        </p>
+        <a href="https://lin.ee/XXXXXXX" class="th-more" target="_blank" rel="noopener" aria-label="藤咲あこについて問い合わせる">MORE<span aria-hidden="true">⟶</span></a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============================================================
+       予約ボタンのエリア（ページ最下部）
+       ============================================================ -->
+  <!-- 【画像】images/therapist-cta.jpg　推奨サイズ: 1920x700（被写体は左寄せ） -->
+  <section class="cta ph light" style="background-image:url(images/therapist-cta.jpg)">
+    <div class="inner">
+      <p>セラピストの出勤状況やご質問は、<br>公式LINEよりお気軽にご連絡ください。</p>
+
+      <!-- 【編集OK】公式LINEのURL -->
+      <a href="https://lin.ee/wS8o08C" class="btn-big" target="_blank" rel="noopener">
+        <span class="line-icon">LINE</span>
+        LINEで予約・お問い合わせ
+        <span aria-hidden="true">⟶</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================
+     フッター（全ページ共通）
+     ============================================================ -->
+<footer class="footer">
+  <nav aria-label="フッターメニュー">
+    <ul>
+      <li><a href="index.html">トップ</a></li>
+      <li><a href="about.html">店舗について</a></li>
+      <li><a href="price.html">料金一覧</a></li>
+      <li><a href="therapist.html">セラピスト一覧</a></li>
+      <li><a href="recruit.html">求人情報</a></li>
+    </ul>
+  </nav>
+  <small>&copy; SANCTUEL</small>
+</footer>
+
+<!-- スマホメニューの開閉 -->
+<script src="js/main.js"></script>
+</body>
+</html>
