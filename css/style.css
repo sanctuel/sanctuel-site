@@ -1,0 +1,553 @@
+/* =========================================================
+   SANCTUEL - 共通スタイル（全5ページで共通）
+
+   【このファイルの中身】上から順に
+     1. 基本設定（色・フォント）……… :root
+     2. 写真エリアの仕組み ……………… .ph
+     3. ヘッダー／メニュー
+     4. 下層ページのタイトル部分 …… .page-hero
+     5. 見出し・ボタン・予約エリア・フッター（共通パーツ）
+     6. ページ別：TOP → ABOUT → PRICE → THERAPIST → RECRUIT
+     7. スマホ対応（@media）……………… 一番下
+
+   【画像について】
+     画像はCSSではなく、各HTMLの style="background-image:url(images/〜.jpg)" で指定しています。
+     images フォルダに同じ名前のファイルを置けば、そのまま反映されます。
+
+   【写真の見える位置を調整したい時】
+     HTML側の style に background-position を足します。
+       例）顔が切れる → style="background-image:url(images/th-aoi.jpg);background-position:center top"
+       例）右側を見せたい → background-position:right center
+       数値でも指定可 → background-position:50% 20%（横50%・縦20%の位置を中心に）
+
+   【写真を明るく／暗くしたい時】
+     各パーツの「--ov」が写真の上に重ねる黒いフィルターです。
+     rgba(20,14,10,.55) の最後の数字（0〜1）を小さくすると明るく、大きくすると暗くなります。
+   ========================================================= */
+
+/* ---------- 1. 基本設定 ---------- */
+:root{
+  --dark:#1c140e;       /* こげ茶（暗い背景） */
+  --dark-2:#241a13;     /* こげ茶（少し明るめ） */
+  --cream:#f3ece2;      /* クリーム（明るい背景） */
+  --cream-2:#e8ddcd;    /* クリーム（少し濃いめ） */
+  --gold:#c9a877;       /* ゴールド（アイコン・飾り） */
+  --text-dark:#2b2119;  /* 明るい背景の上の文字色 */
+  --text-light:#f5efe6; /* 暗い背景の上の文字色 */
+  --line-light:rgba(245,239,230,.35); /* 暗い背景上の細線 */
+  --line-dark:rgba(43,33,25,.28);     /* 明るい背景上の細線 */
+  /* フォント：en＝英字、ja＝日本語、script＝筆記体 */
+  --en:"Cormorant Garamond","Times New Roman",serif;
+  --ja:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --script:"Pinyon Script",cursive;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:var(--ja);color:var(--text-dark);background:var(--dark);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.inner{max-width:1100px;margin:0 auto;padding:0 32px}
+.en{font-family:var(--en)}
+
+/* ---------- 2. 写真エリアの仕組み ----------
+   class="ph" が付いた要素＝背景に写真が入るエリア。
+   画像がまだ無い時は、代わりに暗いグラデーションが表示されます。
+   ::before で写真の上に --ov（フィルター）を重ねて、文字を読みやすくしています。 */
+.ph{position:relative;background-color:var(--dark);background-size:cover;background-position:center;background-repeat:no-repeat;
+  background-image:linear-gradient(135deg,#2c1f15,#110b07)}
+.ph::before{content:"";position:absolute;inset:0;background:var(--ov,transparent);pointer-events:none}
+.ph>*{position:relative}
+.light{color:var(--text-light)}
+
+/* ---------- 3. ヘッダー（ロゴ・メニュー・LINEボタン） ---------- */
+.header{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;color:var(--text-light)}
+.header .inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;max-width:1280px}
+.logo{font-family:var(--en);line-height:1}
+.logo b{display:block;font-weight:400;font-size:30px;letter-spacing:.08em}
+.logo small{display:block;font-size:15px;letter-spacing:.15em;margin-top:4px}
+.nav ul{display:flex;gap:30px}
+.nav a{display:block;text-align:center;font-size:13px;line-height:1.4;padding-bottom:8px;border-bottom:1px solid transparent;transition:border-color .3s}
+.nav a span{display:block;font-family:var(--en);font-size:10px;letter-spacing:.12em}
+.nav a[aria-current="page"],.nav a:hover{border-color:var(--text-light)}
+.btn-line{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line-light);border-radius:999px;padding:10px 22px;font-size:12px;transition:background .3s}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+.line-icon{width:24px;height:24px;border-radius:50%;background:#fff;color:#111;font:700 7px/24px sans-serif;text-align:center;flex-shrink:0}
+/* スマホ用 ≡ ボタン（PCでは非表示） */
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;position:relative;cursor:pointer;z-index:60}
+.menu-btn span{position:absolute;left:10px;right:10px;height:1px;background:var(--text-light);transition:.3s}
+.menu-btn span:nth-child(1){top:16px}.menu-btn span:nth-child(2){top:22px}.menu-btn span:nth-child(3){top:28px}
+
+/* ---------- 4. 下層ページのタイトル部分（About / Price など）----------
+   --ov：左側を暗く（0.88）→ 右に行くほど明るく（0.1）して、左の文字を読みやすくしています */
+.page-hero{min-height:400px;display:flex;align-items:center;--ov:linear-gradient(90deg,rgba(20,14,10,.88) 0%,rgba(20,14,10,.35) 55%,rgba(20,14,10,.1) 100%)}
+.page-hero .inner{width:100%;max-width:1280px;padding-top:110px;padding-bottom:50px}
+.page-hero h1{font-family:var(--en);font-weight:400;font-size:clamp(56px,7vw,76px);line-height:1}
+.page-hero h1 small{display:block;font-family:var(--ja);font-size:24px;letter-spacing:.12em;margin-top:14px}
+.page-hero hr{width:40px;border:0;border-top:1px solid var(--line-light);margin:24px 0}
+.page-hero p{font-size:16px;letter-spacing:.2em}
+
+/* ---------- 5. 共通パーツ ---------- */
+/* 見出し（左に英語タイトル＋縦線＋右に本文）…料金ページなどで使用 */
+.sec-head{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:center}
+.sec-title{font-family:var(--en);font-weight:400;font-size:44px;line-height:1.1;padding-right:30px;border-right:1px solid var(--line-dark)}
+.sec-title small{display:block;font-family:var(--ja);font-size:15px;letter-spacing:.2em;margin-top:10px}
+.light .sec-title{border-color:var(--line-light)}
+.sec-lead{font-size:14px;letter-spacing:.14em}
+/* 英語見出し＋下に日本語と横線（Information / Access Area） */
+.title-line{font-family:var(--en);font-weight:400;font-size:36px;line-height:1.1;color:#c8b49a}
+.title-line small{display:flex;align-items:center;gap:20px;font-family:var(--ja);font-size:13px;letter-spacing:.2em;margin-top:8px}
+.title-line small::after{content:"";width:48px;border-top:1px solid currentColor}
+/* 中央寄せの見出しと本文 */
+.center-title{text-align:center;font-weight:400;font-size:22px;letter-spacing:.2em}
+.center-lead{text-align:center;font-size:13px;letter-spacing:.14em;margin-top:14px}
+.label{font-family:var(--en);font-size:14px;letter-spacing:.2em;color:#6b5a48}
+
+/* ボタン：outline＝枠線だけ／dark＝こげ茶／big＝白い大きいLINEボタン／ghost＝枠線のLINEボタン */
+.btn-outline{display:inline-flex;align-items:center;justify-content:space-between;gap:40px;min-width:190px;border:1px solid var(--text-dark);padding:12px 22px 12px 44px;font-size:13px;letter-spacing:.1em;transition:background .3s,color .3s}
+.btn-outline:hover{background:var(--text-dark);color:var(--text-light)}
+.btn-dark{display:inline-flex;align-items:center;justify-content:space-between;gap:40px;min-width:190px;background:#3a2c20;color:var(--text-light);border:1px solid #6a543f;padding:12px 22px 12px 40px;font-size:13px;letter-spacing:.1em;transition:background .3s}
+.btn-dark:hover{background:#4b3a2b}
+/* 【編集OK】ページ下部の白いLINEボタン（共通） */
+.btn-big{display:inline-flex;max-width:100%;align-items:center;gap:18px;background:#fff;color:var(--text-dark);border-radius:999px;padding:16px 40px;font-size:15px;letter-spacing:.1em;transition:transform .3s}
+.btn-big:hover{transform:translateY(-2px)}
+.btn-big .line-icon{width:34px;height:34px;line-height:34px;background:#111;color:#fff;font-size:8px}
+
+/* 予約エリア（ページ下部）。--ov の .55 で写真の暗さを調整 */
+.cta{text-align:center;padding:40px 0 60px;--ov:rgba(20,14,10,.55)}
+.cta p{font-size:15px;letter-spacing:.2em}
+.cta .btn-big{margin-top:22px}
+
+/* フッター */
+.footer{background:var(--dark);color:rgba(245,239,230,.6);text-align:center;padding:26px 20px}
+.footer nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;font-size:12px;margin-bottom:12px}
+.footer small{font-family:var(--en);font-size:12px;letter-spacing:.15em}
+
+/* =========================================================
+   6-1. TOP（index.html）
+   ========================================================= */
+/* メインビジュアル。min-height で高さ、--ov で写真の暗さ */
+.top-hero{min-height:560px;display:flex;align-items:center;--ov:linear-gradient(90deg,rgba(20,14,10,.8) 0%,rgba(20,14,10,.3) 55%,rgba(20,14,10,.05) 100%)}
+.top-hero .inner{width:100%;max-width:1280px;padding-top:110px;padding-bottom:40px}
+.top-hero .catch{font-size:14px;letter-spacing:.2em}
+.top-hero h1{font-family:var(--en);font-weight:400;font-size:clamp(52px,7vw,80px);line-height:1.05;margin:26px 0 22px}
+.top-hero h1 span{display:block}
+.top-hero .sub{font-size:14px;letter-spacing:.2em}
+.scroll{margin-top:44px;font-family:var(--en);font-size:11px;letter-spacing:.15em}
+.scroll::after{content:"";display:block;width:1px;height:46px;background:var(--line-light);margin-top:8px}
+
+/* ABOUT / RECRUIT / SPECIAL の3つのリンク画像 */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--dark);padding:0 16px}
+.tile{min-height:144px;display:flex;flex-direction:column;justify-content:center;padding:20px 44px;color:var(--text-light);--ov:linear-gradient(90deg,rgba(20,14,10,.75),rgba(20,14,10,.35))}
+.tile b{font-family:var(--en);font-weight:400;font-size:24px;letter-spacing:.06em;line-height:1.2}
+.tile span{display:flex;align-items:center;gap:20px;font-size:13px;margin-top:6px}
+.tile span::after{content:"";flex:1;max-width:130px;height:1px;background:var(--text-light)}
+.tile:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* 紹介文ブロック：--ov のグラデーションで左をクリーム色にして写真を右だけ見せている */
+.intro{display:grid;grid-template-columns:1fr 1fr;min-height:330px;background-color:var(--cream);background-position:right center;
+  --ov:linear-gradient(90deg,var(--cream) 0%,var(--cream) 38%,rgba(243,236,226,0) 62%)}
+.intro-text{padding:56px 0 36px 88px;max-width:520px}
+.intro h2,.concept h2{font-weight:400;font-size:26px;letter-spacing:.14em;line-height:1.7}
+.intro p{font-size:13px;letter-spacing:.1em;margin:18px 0 26px}
+
+/* コンセプト：左の写真 → 右のクリーム色へグラデーション */
+.concept{display:grid;grid-template-columns:1fr 1fr;min-height:300px;background-position:left center;
+  --ov:linear-gradient(90deg,rgba(243,236,226,0) 20%,rgba(243,236,226,.85) 48%,var(--cream) 60%)}
+.concept-head{grid-column:1/-1;text-align:center;padding-top:30px}
+.concept-head h2{font-size:18px;letter-spacing:.14em}
+.concept-head h2::after{content:"";display:block;width:70px;border-top:1px solid var(--line-dark);margin:14px auto 0}
+.concept-text{grid-column:2;padding:10px 40px 30px 90px;font-size:13px;letter-spacing:.1em}
+.concept-text .btn-dark{margin-top:22px}
+
+/* お知らせ */
+.news{background-position:right center;
+  --ov:linear-gradient(90deg,var(--cream) 0%,var(--cream) 48%,rgba(243,236,226,0) 60%);padding:28px 0 40px}
+.news-box{max-width:520px;padding-left:90px}
+.news-box h2{display:flex;align-items:baseline;gap:20px;font-family:var(--en);font-weight:400;font-size:15px;letter-spacing:.24em}
+.news-box h2 small{font-family:var(--ja);font-size:10px;letter-spacing:.1em}
+.news-list{margin-top:10px}
+.news-list li{border-top:1px solid var(--line-dark);padding:6px 0;font-size:12px;letter-spacing:.08em;display:flex;gap:18px}
+.news-list time{font-family:var(--en);font-size:13px;letter-spacing:.1em}
+.news-more{display:block;text-align:right;font-size:11px;letter-spacing:.1em;margin-top:-26px}
+
+/* =========================================================
+   6-2. ABOUT（about.html）
+   ========================================================= */
+/* コンセプト（左写真＋右文章） */
+.about-concept{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);padding:28px 0}
+.about-concept .ph{min-height:294px;--ov:linear-gradient(90deg,rgba(243,236,226,0) 60%,var(--cream) 100%)}
+.about-concept .txt{padding:0 40px 0 44px;font-size:13px;letter-spacing:.12em}
+.about-concept h2{font-weight:400;font-size:24px;letter-spacing:.16em;line-height:1.7;margin:10px 0 18px}
+
+/* 特徴3つ */
+.features{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(var(--cream),#efe7da);padding:28px 30px 36px}
+.feature{padding:0 30px;display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:start}
+.feature+.feature{border-left:1px solid var(--line-dark)}
+.feature .icon{grid-column:1/-1;justify-self:center;width:52px;height:52px;border-radius:50%;background:#2e2219;display:grid;place-items:center;margin-bottom:18px}
+.feature .icon svg{width:24px;height:24px;stroke:#d6c3a5;fill:none;stroke-width:1.2}
+.feature .num{font-family:var(--en);font-size:28px;line-height:1;color:#6b5a48}
+.feature h3{font-weight:500;font-size:16px;letter-spacing:.14em;line-height:1.2}
+.feature p{grid-column:2;font-size:12px;letter-spacing:.08em;margin-top:14px}
+
+/* 店舗情報の表 */
+.info{padding:34px 0 20px;--ov:linear-gradient(90deg,var(--dark) 0%,rgba(28,20,14,.9) 38%,rgba(28,20,14,.2) 60%)}
+.info .inner{max-width:1280px;padding-left:64px}
+.info table{width:100%;max-width:346px;border-collapse:collapse;margin-top:14px;font-size:12px;letter-spacing:.06em}
+.info-wrap{max-width:346px}
+.info th,.info td{border-top:1px solid var(--line-light);padding:10px 0;text-align:left;font-weight:400;vertical-align:top}
+.info tr:last-child th,.info tr:last-child td{border-bottom:1px solid var(--line-light)}
+.info th{width:104px;padding-left:10px;border-right:1px solid var(--line-light)}
+.info td{padding-left:18px}
+
+/* アクセスエリア（駅カード） */
+.area{background:#1f1610;padding:22px 0 22px}
+.area .inner{max-width:1280px;padding-left:64px;display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:center}
+.area .area-text{padding-right:30px;border-right:1px solid var(--line-light)}
+.area .area-text p{font-size:12px;letter-spacing:.1em;margin-top:14px}
+.stations{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.station{min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;border:1px solid rgba(245,239,230,.15);--ov:linear-gradient(180deg,rgba(20,14,10,0) 30%,rgba(20,14,10,.8) 100%)}
+.station b{font-weight:400;font-size:15px;letter-spacing:.1em;line-height:1.3}
+.station span{font-size:11px;letter-spacing:.1em}
+
+/* 最下部の予約エリア（左に百合の写真） */
+.cta-lily{padding:30px 0;--ov:linear-gradient(90deg,rgba(20,14,10,.3) 0%,rgba(20,14,10,.75) 40%,rgba(20,14,10,.75) 100%)}
+.cta-lily .inner{display:flex;align-items:center;justify-content:flex-end;gap:24px;max-width:1000px;padding-top:28px;padding-bottom:28px;border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light)}
+.cta-lily p{font-size:12px;letter-spacing:.14em;color:var(--text-light)}
+
+/* =========================================================
+   6-3. PRICE（price.html）
+   ========================================================= */
+/* コース料金カード（3枚） */
+.course{background:radial-gradient(ellipse at 90% 10%,var(--cream-2),transparent 50%),var(--cream);padding:32px 0}
+.course .inner{max-width:1024px;padding:0 34px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+/* カード1枚：写真の上に下から暗くなるグラデーションを重ねている */
+.card{color:var(--text-light);min-height:400px;padding:118px 30px 26px;display:flex;flex-direction:column;
+  --ov:linear-gradient(180deg,rgba(20,14,10,.1) 0%,rgba(20,14,10,.55) 35%,rgba(20,14,10,.92) 55%,#140e0a 100%)}
+.card .time{font-family:var(--en);font-size:58px;line-height:1}
+.card .time small{font-size:24px;margin-left:6px}
+.card h3{font-weight:400;font-size:12.5px;letter-spacing:.18em;padding:14px 0;margin-top:12px;border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light)}
+.card .price{font-family:var(--en);font-size:46px;line-height:1;margin:22px 0}
+.card .price small{font-size:30px;margin-right:2px}
+.card p{font-size:13px;letter-spacing:.08em;line-height:2}
+
+/* 指名料 */
+.fee{padding:48px 0;--ov:linear-gradient(90deg,var(--dark) 0%,rgba(28,20,14,.9) 55%,rgba(28,20,14,.2) 100%)}
+.fee .sec-title{font-family:var(--ja);font-size:30px;letter-spacing:.1em}
+.fee .sec-title small{font-family:var(--en);font-size:16px;letter-spacing:.12em}
+.fee-list{display:flex;gap:90px;padding-left:60px}
+.fee-list li{text-align:center;font-size:15px;letter-spacing:.1em}
+.fee-list b{display:block;font-family:var(--en);font-weight:400;font-size:32px;letter-spacing:.02em;line-height:1.3}
+
+/* 注意事項 */
+.notes{padding:30px 0 40px;background-color:var(--cream);background-position:right center;
+  --ov:linear-gradient(90deg,var(--cream) 0%,var(--cream) 65%,rgba(243,236,226,.1) 90%)}
+.notes .sec-title small{font-size:17px}
+.dot-list{font-size:13px;letter-spacing:.1em;line-height:1.95;max-width:560px}
+.dot-list li{padding-left:1em;text-indent:-1em}
+.dot-list li::before{content:"・"}
+
+/* =========================================================
+   6-4. THERAPIST（therapist.html）
+   ========================================================= */
+/* 紹介文＋セラピスト一覧 */
+.th-intro{background:radial-gradient(ellipse at 15% 20%,var(--cream-2),transparent 40%),var(--cream);padding:24px 0 20px}
+.th-intro .center-title{font-size:21px}
+/* セラピストの並び：PC4列 → タブレット・スマホ2列 */
+.th-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:1000px;margin:24px auto 0;padding:0 20px}
+/* セラピスト1人分：写真は上寄せ、下半分は暗くして文字を載せている */
+.th-card{color:var(--text-light);min-height:354px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 14px;background-position:center top;
+  --ov:linear-gradient(180deg,rgba(20,14,10,0) 30%,rgba(20,14,10,.8) 50%,#140e0a 70%)}
+.th-name{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:10px;border-bottom:1px solid var(--line-light)}
+.th-name b{display:block;font-weight:400;font-size:21px;letter-spacing:.06em;line-height:1.2}
+.th-name small{display:block;font-family:var(--en);font-size:15px;letter-spacing:.1em}
+.th-name .age{font-family:var(--en);font-size:15px}
+.th-card p{font-size:12px;letter-spacing:.08em;margin-top:12px;min-height:6em}
+.th-more{align-self:flex-end;display:inline-flex;align-items:center;gap:12px;font-family:var(--en);font-size:13px;letter-spacing:.14em;margin-top:6px}
+.th-more:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* 最下部の予約エリア（文章は右寄せ） */
+.cta-side{padding:50px 0 60px;--ov:linear-gradient(90deg,rgba(20,14,10,.2) 0%,rgba(20,14,10,.55) 50%,rgba(20,14,10,.8) 100%)}
+.cta-side .box{margin-left:auto;max-width:400px;margin-right:60px}
+.cta-side h2{font-weight:400;font-size:22px;letter-spacing:.16em}
+.cta-side p{font-size:13px;letter-spacing:.1em;margin:14px 0 22px}
+
+/* =========================================================
+   6-5. RECRUIT（recruit.html）
+   ========================================================= */
+/* ヒーロー写真に重なる「Work with us」の筆記体 */
+.recruit-hero .script{position:absolute;right:4%;bottom:16%;font-family:var(--script);font-size:clamp(34px,5vw,58px);color:var(--gold);transform:rotate(-12deg);opacity:.9}
+/* 紹介文（右上に百合の写真） */
+.rc-intro{background-color:var(--cream);background-position:right top;background-size:auto 100%;padding:22px 0 20px;--ov:linear-gradient(90deg,var(--cream) 60%,rgba(243,236,226,.2) 90%)}
+.rc-intro .center-lead{font-size:13px;line-height:1.8}
+/* メリット6つ：PC6列 → タブレット3列 → スマホ2列 */
+.merits{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:980px;margin:20px auto 0;padding:0 16px}
+.merit{background:#1c140e;color:var(--text-light);text-align:center;padding:20px 10px 20px;min-height:200px}
+.merit svg{width:48px;height:48px;stroke:var(--gold);fill:none;stroke-width:1.1;margin:0 auto 10px}
+.merit h3{font-weight:400;font-size:17px;letter-spacing:.1em;line-height:1.4;min-height:2.8em;display:flex;align-items:center;justify-content:center}
+.merit p{font-size:12px;letter-spacing:.06em;line-height:1.7;margin-top:10px}
+
+/* こんな方を歓迎（左に写真） */
+.welcome{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:190px;background-color:var(--cream);background-position:left center;background-size:55% auto;
+  --ov:linear-gradient(90deg,rgba(243,236,226,0) 35%,var(--cream) 54%)}
+.welcome .txt{grid-column:2;padding:14px 20px 14px 10px}
+.welcome h2{font-weight:400;font-size:23px;letter-spacing:.14em;display:inline-block;border-bottom:1px solid var(--gold);padding-bottom:2px;margin-bottom:6px}
+.check-list li{display:flex;align-items:center;gap:14px;font-size:15px;letter-spacing:.1em;line-height:1.85}
+.check-list li::before{content:"✓";width:18px;height:18px;flex-shrink:0;background:#c9b18c;color:#fff;font-size:12px;line-height:18px;text-align:center}
+
+/* 募集要項（左に表、右に写真＋メッセージ） */
+.req{display:grid;grid-template-columns:1fr 340px;background:var(--cream)}
+.req-main{padding:6px 16px 16px 52px}
+.req h2{font-weight:500;font-size:22px;letter-spacing:.1em;line-height:1.3}
+.req h2 small{display:block;font-family:var(--en);font-weight:400;font-size:10px;letter-spacing:.2em;color:var(--gold)}
+.req table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px;letter-spacing:.06em;line-height:1.55}
+.req th,.req td{border-top:1px solid var(--line-dark);padding:7px 14px;text-align:left;vertical-align:middle;font-weight:400}
+.req tr:last-child th,.req tr:last-child td{border-bottom:1px solid var(--line-dark)}
+.req th{width:124px;background:rgba(201,168,119,.12);font-weight:500}
+.req-side{display:flex;align-items:center;padding:30px 30px 30px 70px;font-size:15px;letter-spacing:.12em;line-height:2.2;--ov:linear-gradient(90deg,rgba(20,14,10,.2) 0%,rgba(20,14,10,.6) 45%,rgba(20,14,10,.7) 100%)}
+.req-side hr{width:60px;border:0;border-top:1px solid var(--line-light);margin:20px 0}
+/* 最下部の応募エリア */
+.cta-rc{padding:30px 0;--ov:rgba(20,14,10,.7)}
+.cta-rc .inner{display:flex;align-items:center;justify-content:center;gap:24px;text-align:left}
+.cta-rc p{font-size:15px;letter-spacing:.14em}
+
+/* =========================================================
+   7. スマホ・タブレット対応
+   画面幅が小さい時だけ、上の設定を上書きしています
+   ========================================================= */
+/* ▼ 画面幅1000px以下（タブレット）：メニューが ≡ に、カードの列数が減る */
+@media (max-width:1000px){
+  .nav,.header .btn-line{display:none}
+  .menu-btn{display:block}
+  .nav.open{display:block;position:fixed;inset:0;background:rgba(20,14,10,.97);padding-top:calc(100px + env(safe-area-inset-top,0px))}
+  .nav.open ul{flex-direction:column;align-items:center;gap:26px}
+  .nav.open a{font-size:16px}
+  .menu-btn.open span:nth-child(1){top:22px;transform:rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){top:22px;transform:rotate(-45deg)}
+
+  .th-grid{grid-template-columns:repeat(2,1fr)}
+  .merits{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:1fr}
+  .req{grid-template-columns:1fr}
+  .req-side{padding:50px 30px}
+  .stations{grid-template-columns:1fr 1fr 1fr}
+  .area .inner{grid-template-columns:1fr}
+  .area .area-text{border-right:0;padding-right:0}
+}
+/* ▼ 画面幅760px以下（スマホ）：横並びを縦並びに、文字サイズを調整 */
+@media (max-width:760px){
+  .inner,.course .inner,.info .inner,.area .inner{padding-left:20px;padding-right:20px}
+  .page-hero{min-height:360px}
+  .page-hero p{font-size:14px;letter-spacing:.12em}
+  .center-title{font-size:17px;letter-spacing:.08em;padding:0 16px}
+  .th-intro .center-title{font-size:17px}
+  .center-lead{padding:0 20px}
+  .req-side{background-position:center bottom}
+  .sec-head{grid-template-columns:1fr;gap:18px}
+  .sec-title{border-right:0;border-bottom:1px solid var(--line-dark);padding:0 0 16px}
+  .light .sec-title{border-color:var(--line-light)}
+  .sec-lead br,.center-lead br{display:none}
+  .card{min-height:360px;padding:90px 24px 24px}
+  .fee-list{padding-left:0;gap:50px;justify-content:center}
+  .notes{--ov:var(--cream)}
+
+  .tiles{grid-template-columns:1fr;padding:0}
+  .tile{min-height:110px;padding:20px 24px}
+  .intro,.concept{grid-template-columns:1fr}
+  .intro{background-size:100% auto;background-position:center bottom;--ov:linear-gradient(180deg,var(--cream) 0%,var(--cream) 52%,rgba(243,236,226,0) 72%)}
+  .intro-text{padding:40px 20px 240px}
+  .concept{background-size:100% auto;background-position:center top;background-color:var(--cream);--ov:linear-gradient(180deg,rgba(243,236,226,0) 0%,rgba(243,236,226,0) 60px,var(--cream) 150px)}
+  .concept-head{padding-top:130px}
+  .concept-text{grid-column:1;padding:20px 20px 40px}
+  .news{--ov:var(--cream)}
+  .news-box{padding:0 20px}
+  .news-list li{flex-direction:column;gap:0}
+  .news-more{margin-top:10px}
+
+  .about-concept{grid-template-columns:1fr;padding:0}
+  .about-concept .ph{min-height:220px;--ov:linear-gradient(180deg,rgba(243,236,226,0) 60%,var(--cream) 100%)}
+  .about-concept .txt{padding:20px 20px 30px}
+  .about-concept .txt br{display:none}
+  .features{grid-template-columns:1fr;gap:30px;padding:30px 20px}
+  .feature{padding:0}
+  .feature+.feature{border-left:0;border-top:1px solid var(--line-dark);padding-top:30px}
+  .info{--ov:rgba(28,20,14,.85)}
+  .info table,.info-wrap{max-width:none}
+  .stations{grid-template-columns:1fr}
+  .cta-lily .inner{flex-direction:column;text-align:center}
+
+  .th-grid{gap:8px;padding:0 10px}
+  .th-card{min-height:300px;padding:0 12px 12px}
+  .th-card p{font-size:11px;min-height:0}
+  .cta-side .box{margin:0 auto;text-align:center}
+
+  .merits{grid-template-columns:repeat(2,1fr)}
+  .welcome{grid-template-columns:1fr;background-size:cover;--ov:rgba(243,236,226,.9)}
+  .welcome .txt{grid-column:1;padding:30px 20px}
+  .check-list li{font-size:14px}
+  .req-main{padding:30px 16px}
+  .req th,.req td{display:block;width:100%}
+  .req th{border-bottom:0}
+  .req td{border-top:0}
+  .req tr:last-child th{border-bottom:0}
+  .cta-rc .inner{flex-direction:column;text-align:center}
+  .btn-big{padding:14px 26px;font-size:14px}
+}
+/* 「視差効果を減らす」設定の人にはアニメーションを止める */
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* 【編集OK】特徴3つの背景写真 */
+.feature {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  padding: 30px;
+  color: var(--text-dark);
+}
+
+/* 写真を暗くして文字を読みやすくする */
+.feature::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* アイコン・番号・文章を写真の上に表示する */
+.feature > * {
+  position: relative;
+}
+
+.feature .num {
+  color: var(--text-dark);
+}
+
+/* 【編集OK】コースの時間・金額を本文と同じ書体にする */
+.course .card .time,
+.course .card .price {
+  font-family: var(--ja);
+  font-weight: 400;
+}
+
+/* 【編集OK】2026-10-01 写真の表示サイズと位置
+   写真の原本は変更せず、表示する枠を調整しています。
+   background-position：写真の見せる位置（横・縦）。 */
+@media (min-width: 761px) {
+  .top-hero { min-height: max(560px, 50vw); background-position: center center; }
+  .page-hero { min-height: max(400px, 38vw); background-position: center center; }
+  .recruit-hero { min-height: max(400px, 35vw); background-position: center 35%; }
+  .tiles { padding: 0; }
+  .tile { min-height: clamp(144px, 14vw, 210px); background-position: center 45%; }
+  .intro { min-height: max(330px, 32vw); background-size: 65% auto; }
+  .concept { min-height: max(300px, 29vw); background-size: 65% auto; }
+  .news { min-height: max(190px, 19vw); background-size: 55% auto; }
+  .fee { min-height: max(170px, 17vw); background-size: 60% auto; background-position: right center; }
+  .notes { min-height: max(190px, 19vw); background-size: 45% auto; }
+  .cta { min-height: max(220px, 22vw); background-position: center 65%; }
+  .cta-side { min-height: max(270px, 27vw); background-position: center 55%; }
+  .welcome { min-height: max(190px, 19vw); background-size: 55% auto; }
+  .req { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .req-side { padding: 30px; background-position: 65% center; }
+  .cta-rc { min-height: max(150px, 15vw); background-position: center 60%; }
+}
+
+/* 横長の写真を上に表示し、下を文章用の背景にする */
+.course .card {
+  background-size: 100% auto;
+  background-position: center top;
+  background-color: var(--dark);
+  padding: clamp(130px, 15vw, 220px) 24px 28px;
+  min-height: 400px;
+  --ov: linear-gradient(180deg, transparent 0%, rgba(20,14,10,.15) 25%, rgba(20,14,10,.85) 50%, #140e0a 75%);
+}
+.course .card h3 { overflow-wrap: anywhere; }
+
+/* セラピスト写真は幅に合わせ、顔を上に残す */
+.th-card {
+  background-size: 100% auto;
+  background-position: center top;
+  background-color: var(--dark);
+  min-height: 390px;
+  padding-top: 190px;
+}
+/* 【編集OK】一覧の名前・年齢・読みの配置。名前の文字数にかかわらず位置を揃えます。 */
+.th-name {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 26px 22px;
+  column-gap: 4px;
+  align-items: baseline;
+  flex-shrink: 0;
+}
+.th-name > div { display: contents; }
+.th-name b {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: clamp(14px, 1.45vw, 18px);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.th-name small {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  font-size: clamp(12px, 3.6vw, 14px);
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.th-name .age {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  font-size: 14px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.th-card p { flex: 1; min-height: 7.5em; }
+
+.req-main, .welcome .txt { min-width: 0; }
+.welcome h2 { overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .req { grid-template-columns: 1fr; }
+  .req-side { min-height: 300px; }
+  .th-card { padding-top: 32vw; min-height: 480px; }
+}
+
+@media (max-width: 760px) {
+  .top-hero { background-position: 65% center; }
+  .page-hero { background-position: 60% center; }
+  .recruit-hero { background-position: 65% center; }
+  .course .card { padding-top: 58vw; }
+  .th-card { padding-top: 48vw; min-height: 350px; }
+  /* 写真を上、文章を下にして、写真が薄い膜で隠れないようにする */
+  .welcome {
+    grid-template-columns: 1fr;
+    padding-top: 46vw;
+    background-size: 100% auto;
+    background-position: center top;
+    --ov: transparent;
+  }
+  .welcome .txt { padding: 24px 20px; background: var(--cream); }
+  .cta-side { background-position: 35% center; }
+  .req-side { min-height: 300px; background-position: center center; }
+}
+
+/* 【編集OK】指名料の金額の書体 */
+.fee-list b {
+  font-family: var(--ja);
+  font-weight: 400;
+}
+/* 幅の狭いスマホでは、文字の左右の余白を調整します。 */
+@media (max-width: 360px) {
+  .th-card { padding-left: 8px; padding-right: 8px; }
+}
+
+/* 紹介文のまとまりを途中で改行しない */
+.th-card .th-keep { white-space: nowrap; }

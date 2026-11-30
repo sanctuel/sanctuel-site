@@ -1,0 +1,52 @@
+画像ファイル一覧
+========================================
+
+■共通
+ogp.jpg　　　 1200x630（LINEやXでシェアした時の画像）
+favicon.png　 512x512（ブラウザのタブのアイコン）
+
+■トップ index.html
+top-hero.jpg            1920x1080（横長）
+top-link-about.jpg      800x400
+top-link-recruit.jpg    800x400
+top-link-special.jpg    800x400
+top-intro.jpg           1200x800（人物は右寄せ）
+top-concept.jpg         1600x700（被写体は左寄せ）
+top-info.jpg            1200x600（被写体は右寄せ）
+
+■店舗について about.html
+about-hero.jpg          1920x800（横長）
+about-concept.jpg       1000x600
+about-info.jpg          1600x800（被写体は右寄せ）
+area-suitengumae.jpg    600x400
+area-monzennakacho.jpg  600x400
+area-kayabacho.jpg      600x400
+about-cta.jpg           1920x600（横長）
+
+■料金 price.html
+price-hero.jpg          1920x800（横長）
+course-70.jpg           800x1000（縦長）
+course-90.jpg           800x1000（縦長）
+course-120.jpg          800x1000（縦長）
+price-fee.jpg           1600x400（被写体は右寄せ）
+price-notes.jpg         800x600（被写体は右寄せ）
+price-cta.jpg           1920x600（横長）
+
+■セラピスト therapist.html
+therapist-hero.jpg      1920x800（横長）
+therapist-cta.jpg       1920x700（被写体は左寄せ）
+th-mizuki.jpg           600x900（縦長・顔が上に来る写真）
+th-aoi.jpg              600x900（縦長・顔が上に来る写真）
+th-yui.jpg              600x900（縦長・顔が上に来る写真）
+th-rei.jpg              600x900（縦長・顔が上に来る写真）
+th-sana.jpg             600x900（縦長・顔が上に来る写真）
+th-yuka.jpg             600x900（縦長・顔が上に来る写真）
+th-kanon.jpg            600x900（縦長・顔が上に来る写真）
+th-chinatsu.jpg         600x900（縦長・顔が上に来る写真）
+
+■求人 recruit.html
+recruit-hero.jpg        1920x800（人物は右寄せ）
+recruit-intro.jpg       800x600（被写体は右寄せ）
+recruit-welcome.jpg     1000x500
+recruit-side.jpg        700x1000（縦長）
+recruit-cta.jpg         1920x400（横長）
