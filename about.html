@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  SANCTUEL ／ about.html
+  ----------------------------------------------------------------
+  ・デザイン（色・サイズ・レイアウト）は css/style.css にまとめています
+  ・画像は images フォルダに、コメントに書いてあるファイル名で置くだけでOK
+  ・「【画像】」で検索すると、このページで使う画像の場所がすべて見つかります
+  ・LINEのURL（https://lin.ee/XXXXXXX）は全ページ一括置換で変更してください
+  ================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ▼SEO設定：ページごとに内容を変えています -->
+<!-- title＝検索結果に出るタイトル／description＝検索結果に出る説明文（120文字前後が目安） -->
+<title>店舗について｜SANCTUEL </title>
+<meta name="description" content="SANCTUELのコンセプト・店舗情報・アクセスエリア。水天宮前駅・門前仲町駅・茅場町駅から徒歩約10分の完全プライベート空間です。">
+<!-- canonical＝このページの正式URL。公開URLが決まったら example.com を書き換え -->
+<link rel="canonical" href="https://example.com/about.html">
+
+<!-- ▼OGP：LINEやX（Twitter）でURLをシェアした時に出る画像とテキスト -->
+<!-- 【画像】images/ogp.jpg　推奨サイズ 1200x630（全ページ共通） -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="店舗について｜SANCTUEL ">
+<meta property="og:description" content="SANCTUELのコンセプト・店舗情報・アクセスエリア。水天宮前駅・門前仲町駅・茅場町駅から徒歩約10分の完全プライベート空間です。">
+<meta property="og:url" content="https://example.com/about.html">
+<meta property="og:image" content="https://example.com/images/ogp.jpg">
+<meta property="og:site_name" content="SANCTUEL">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- 【画像】images/favicon.png 推奨サイズ 512x512（ブラウザのタブに出る小さいアイコン） -->
+<link rel="icon" href="images/favicon.png">
+
+<!-- ▼フォント（Googleフォント）：英語＝Cormorant Garamond、日本語＝しっぽり明朝、筆記体＝Pinyon Script -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Pinyon+Script&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- ▼デザインのファイル（全ページ共通） -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     ヘッダー（ロゴ・メニュー・LINEボタン）
+     ※全ページ共通。メニューを変える時は5ファイルすべて同じように修正
+     ※aria-current="page" が付いているメニューに下線が付きます（今いるページ）
+     ============================================================ -->
+<header class="header">
+  <div class="inner">
+    <a href="index.html" class="logo" aria-label="SANCTUEL トップへ"><b>SANCTUEL</b></a>
+    <nav class="nav" id="nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">トップ<span>TOP</span></a></li>
+        <li><a href="about.html" aria-current="page">店舗について<span>ABOUT</span></a></li>
+        <li><a href="price.html">料金一覧<span>PRICE</span></a></li>
+        <li><a href="therapist.html">セラピスト一覧<span>THERAPIST</span></a></li>
+        <li><a href="recruit.html">求人情報<span>RECRUIT</span></a></li>
+      </ul>
+    </nav>
+    <!-- LINEボタン（PCのみ表示。スマホでは右上の≡メニューになります） -->
+    <a href="https://lin.ee/wS8o08C" class="btn-line" target="_blank" rel="noopener"><span class="line-icon">LINE</span>LINEで予約・お問い合わせ<span aria-hidden="true">⟶</span></a>
+    <!-- スマホ用メニューボタン（≡）。動きは js/main.js -->
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============================================================
+       ページタイトル部分（最上部の写真＋ページ名）
+       ============================================================ -->
+  <!-- 【画像】images/about-hero.jpg　推奨サイズ: 1920x800（横長） -->
+  <section class="page-hero ph light " style="background-image:url(images/about-hero.jpg)">
+    <div class="inner">
+      <h1>About
+        <small>店舗について</small>
+      </h1>
+      <hr>
+      <p>日常を忘れ、
+        <br>心から満たされる
+        <br>特別なプライベート空間。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       コンセプト（左に写真、右に文章）
+       ============================================================ -->
+  <section class="about-concept">
+    <!-- 【画像】images/about-concept.jpg 推奨サイズ: 1000x600 -->
+    <div class="ph" style="background-image:url(images/about-concept.jpg)" role="img" aria-label="キャンドルと百合の花"></div>
+    <div class="txt">
+      <p class="label">CONCEPT</p>
+      <h2>心と身体を癒す、
+        <br>あなただけの特別なひととき。
+      </h2>
+      <p>SANCTUEL は、
+        <br>忙しい日常を忘れ、心からリフレッシュしていただける
+        <br>完全プライベートのメンズエステサロンです。
+        <br>上質な空間と厳選されたセラピストによる施術で、
+        <br>深い癒しと安らぎの時間をご提供いたします。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       特徴3つ（アイコンはSVGで描いているので画像不要）
+       ============================================================ -->
+  <section class="features" aria-label="SANCTUELの特徴">
+
+  <div class="feature" style="background-image:url(images/feature-01.jpg)">
+    <div class="icon">
+      <svg viewBox="0 0 24 24">
+        <rect x="5" y="3" width="14" height="18"/>
+        <path d="M12 3v18M10 12h.5M14 12h.5"/>
+      </svg>
+    </div>
+    <span class="num">01</span>
+    <h3>完全プライベート空間</h3>
+    <p>他のお客様と顔を合わせることのない、安心のプライベート空間でゆったりとお過ごしいただけます。</p>
+  </div>
+
+  <div class="feature" style="background-image:url(images/feature-02.jpg)">
+    <div class="icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 5c2 2.5 2 7 0 11-2-4-2-8.5 0-11zM12 16c-3-1-6-3.5-7-7 3 0 5.5 2 7 5M12 16c3-1 6-3.5 7-7-3 0-5.5 2-7 5M4 18h16"/>
+      </svg>
+    </div>
+    <span class="num">02</span>
+    <h3>厳選されたセラピスト</h3>
+    <p>技術・接客・人柄ともに厳しい基準を満たしたセラピストのみが在籍しています。</p>
+  </div>
+
+  <div class="feature" style="background-image:url(images/feature-03.jpg)">
+    <div class="icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M10 3l1.5 5L16 10l-4.5 1.5L10 17l-1.5-5.5L4 10l4.5-2zM17 14l.8 2.2L20 17l-2.2.8L17 20l-.8-2.2L14 17l2.2-.8z"/>
+      </svg>
+    </div>
+    <span class="num">03</span>
+    <h3>上質な癒しの時間</h3>
+    <p>落ち着いた照明と洗練された空間で、心身ともに癒される特別なひとときをご提供いたします。</p>
+  </div>
+
+</section>
+
+  <!-- ============================================================
+       店舗情報の表（右側に写真）。営業時間などはここを書き換え
+       ============================================================ -->
+  <!-- 【画像】images/about-info.jpg　推奨サイズ: 1600x800（被写体は右寄せ） -->
+  <section class="info ph light" style="background-image:url(images/about-info.jpg)">
+    <div class="inner"><div class="info-wrap">
+      <h2 class="title-line">Information<small>店舗情報</small></h2>
+      <table>
+        <tr><th scope="row">店舗名</th><td>SANCTUEL</td></tr>
+        <tr><th scope="row">営業時間</th><td>11:00 〜 翌2:00（最終受付 24:00）</td></tr>
+        <tr><th scope="row">最寄り駅</th><td>水天宮前駅・門前仲町駅・茅場町駅<br>（各駅から徒歩約10分）</td></tr>
+        <tr><th scope="row">詳細住所</th><td>※詳細な住所はご予約・お問い合わせ後、公式LINEにてご案内いたします。</td></tr>
+      </table>
+    </div></div>
+  </section>
+
+  <!-- ============================================================
+       アクセスエリア（最寄り駅3つの写真）
+       ============================================================ -->
+  <section class="area light">
+    <div class="inner">
+      <div class="area-text">
+        <h2 class="title-line">Access Area<small>アクセスエリア</small></h2>
+        <p>都内主要エリアからアクセスしやすい立地で、<br>落ち着いた環境にございます。</p>
+      </div>
+      <!-- ▼駅カード：<b>駅名</b><span>徒歩時間</span> -->
+      <ul class="stations">
+        <!-- 【画像】images/area-suitengumae.jpg　推奨サイズ: 600x400 -->
+        <li class="station ph" style="background-image:url(images/area-suitengumae.jpg)">
+          <b>水天宮前駅</b>
+          <span>徒歩約10分</span>
+        </li>
+        <!-- 【画像】images/area-monzennakacho.jpg　推奨サイズ: 600x400 -->
+        <li class="station ph" style="background-image:url(images/area-monzennakacho.jpg)">
+          <b>門前仲町駅</b>
+          <span>徒歩約10分</span>
+        </li>
+        <!-- 【画像】images/area-kayabacho.jpg　推奨サイズ: 600x400 -->
+        <li class="station ph" style="background-image:url(images/area-kayabacho.jpg)">
+          <b>茅場町駅</b>
+          <span>徒歩約10分</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       予約ボタンのエリア（ページ最下部）
+       ============================================================ -->
+  <!-- 【画像】images/about-cta.jpg 推奨サイズ: 1920x600（横長） -->
+  <section class="cta-lily ph" style="background-image:url(images/about-cta.jpg)">
+    <div class="inner">
+      <p>ご予約・お問い合わせは<br>公式LINEよりご連絡ください。</p>
+      <a href="https://lin.ee/wS8o08C" class="btn-big" target="_blank" rel="noopener">
+        <span class="line-icon">LINE</span>
+        LINEで予約・お問い合わせ<span aria-hidden="true">⟶</span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================
+     フッター（全ページ共通）
+     ============================================================ -->
+<footer class="footer">
+  <nav aria-label="フッターメニュー">
+    <ul>
+      <li>
+        <a href="index.html">トップ</a>
+      </li>
+      <li>
+        <a href="about.html">店舗について</a>
+      </li>
+      <li>
+        <a href="price.html">料金一覧</a>
+      </li>
+      <li>
+        <a href="therapist.html">セラピスト一覧</a>
+      </li>
+      <li>
+        <a href="recruit.html">求人情報</a>
+      </li>
+    </ul>
+  </nav>
+  <small>&copy; SANCTUEL</small>
+</footer>
+
+<!-- スマホメニューの開閉 -->
+<script src="js/main.js"></script>
+</body>
+</html>
